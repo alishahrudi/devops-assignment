@@ -1,0 +1,42 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "panels": [
+    {
+      "type": "stat",
+      "title": "App Requests / 5m",
+      "targets": [{
+        "expr": "sum(increase(app_http_requests_total[5m]))",
+        "refId": "A"
+      }],
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}
+    },
+    {
+      "type": "timeseries",
+      "title": "DB Query Time (s)",
+      "targets": [{
+        "expr": "rate(app_db_query_seconds_sum[5m]) / rate(app_db_query_seconds_count[5m])",
+        "refId": "A"
+      }],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}
+    },
+    {
+      "type": "timeseries",
+      "title": "Postgres Connections",
+      "targets": [{
+        "expr": "pg_stat_activity_count{datname=\"appdb\"}",
+        "refId": "A"
+      }],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4}
+    }
+  ],
+  "schemaVersion": 39,
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timepicker": {},
+  "timezone": "",
+  "title": "App & Postgres Overview",
+  "version": 1
+}
