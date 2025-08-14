@@ -35,7 +35,7 @@ The stack includes:
 1. Clone the repository:
 
 ```bash
-git clone <your-repo-url> my-devops-project
+git clone https://github.com/alishahrudi/devops-assignment.git my-devops-project
 cd my-devops-project
 ```
 
@@ -49,7 +49,7 @@ cp .env.example .env
 3. Build and run:
 
 ```bash
-docker compose up -d --build
+docker compose --env-file ./.env up -d --build
 ```
 
 ## Accessing Services
